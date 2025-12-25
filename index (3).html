@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justin Bieber Live — Бронирование</title>
+<style>
+  body { font-family: 'Arial', sans-serif; margin:0; padding:0; background:#f0f0f0; }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+  .event-info { background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); margin-bottom:30px; }
+  .event-info h1 { margin:0; font-size:2em; color:#e74c3c; }
+  .event-info p { margin:5px 0; font-size:1.1em; line-height:1.5; }
+  .hall { display:flex; flex-direction:column; align-items:center; margin-bottom:20px; }
+  .level { margin:15px 0; width:100%; }
+  .level-name { font-weight:bold; margin-bottom:8px; font-size:1.2em; text-align:center; }
+  .row { display:flex; justify-content:center; margin:4px 0; }
+  .seat {
+    width:35px; height:35px; margin:3px; border-radius:5px; text-align:center; line-height:35px; cursor:pointer; transition:0.2s;
+  }
+  .seat:hover { transform: scale(1.1); }
+  .seat.parter { background-color:#e74c3c; }   /* красный */
+  .seat.balcony { background-color:#3498db; }  /* синий */
+  .seat.vip { background-color:#f1c40f; }      /* золотой */
+  .seat.booked { background-color:#7f8c8d; cursor:not-allowed; }
+  .seat.selected { background-color:#2ecc71; }
+  .legend { display:flex; justify-content:center; margin:10px 0; gap:15px; }
+  .legend div { display:flex; align-items:center; gap:5px; }
+  .legend span { width:20px; height:20px; display:block; border-radius:3px; }
+  .form { text-align:center; margin-top:20px; }
+  .form input { margin:5px; padding:7px; width:200px; border-radius:5px; border:1px solid #ccc; }
+  .form button { padding:10px 20px; font-size:1em; border:none; border-radius:5px; background:#e74c3c; color:#fff; cursor:pointer; transition:0.2s; }
+  .form button:hover { background:#c0392b; }
+  .row-label { font-size:0.9em; margin-right:8px; align-self:center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Описание концерта -->
+  <div class="event-info">
+    <h1>🔥 Justin Bieber Live!</h1>
+    <p>В этот вечер сцена Roks Pase озарится огнями, а вы услышите все хиты поп-идола мирового уровня! Партер, балкон и VIP-зоны ждут настоящих фанатов: выберите своё место и почувствуйте магию концерта на максимальном уровне. Лимитированное количество билетов – каждая минута дорога. Не упустите шанс стать частью легенды!</p>
+    <p>Дата: <b>27 декабря, 21:00 по МСК</b></p>
+  </div>
+
+  <!-- Схема зала -->
+  <div class="hall">
+    <!-- Партер -->
+    <div class="level">
+      <div class="level-name">Партер — 5000₽</div>
+      <div class="row"><span class="row-label">1:</span><div class="seat parter"></div><div class="seat parter"></div><div class="seat parter"></div><div class="seat parter"></div><div class="seat parter"></div></div>
+      <div class="row"><span class="row-label">2:</span><div class="seat parter"></div><div class="seat parter booked"></div><div class="seat parter"></div><div class="seat parter"></div><div class="seat parter"></div></div>
+      <div class="row"><span class="row-label">3:</span><div class="seat parter"></div><div class="seat parter"></div><div class="seat parter"></div><div class="seat parter booked"></div><div class="seat parter"></div></div>
+    </div>
+
+    <!-- Балкон -->
+    <div class="level">
+      <div class="level-name">Балкон — 3500₽</div>
+      <div class="row"><span class="row-label">4:</span><div class="seat balcony"></div><div class="seat balcony"></div><div class="seat balcony"></div><div class="seat balcony"></div><div class="seat balcony"></div><div class="seat balcony"></div></div>
+      <div class="row"><span class="row-label">5:</span><div class="seat balcony booked"></div><div class="seat balcony"></div><div class="seat balcony"></div><div class="seat balcony booked"></div><div class="seat balcony"></div><div class="seat balcony"></div></div>
+      <div class="row"><span class="row-label">6:</span><div class="seat balcony"></div><div class="seat balcony"></div><div class="seat balcony booked"></div><div class="seat balcony"></div><div class="seat balcony"></div><div class="seat balcony"></div></div>
+    </div>
+
+    <!-- VIP -->
+    <div class="level">
+      <div class="level-name">VIP — 8000₽</div>
+      <div class="row"><span class="row-label">7:</span><div class="seat vip"></div><div class="seat vip booked"></div><div class="seat vip"></div><div class="seat vip"></div><div class="seat vip"></div><div class="seat vip"></div></div>
+    </div>
+
+    <!-- Легенда цветов -->
+    <div class="legend">
+      <div><span class="parter"></span>Партер</div>
+      <div><span class="balcony"></span>Балкон</div>
+      <div><span class="vip"></span>VIP</div>
+      <div><span class="seat booked"></span>Забронировано</div>
+      <div><span class="seat selected"></span>Выбрано</div>
+    </div>
+  </div>
+
+  <!-- Форма бронирования -->
+  <div class="form">
+    <input type="text" placeholder="Имя" id="name">
+    <input type="tel" placeholder="Телефон" id="phone">
+    <button id="bookBtn">Забронировать</button>
+  </div>
+</div>
+
+<script>
+  const seats = document.querySelectorAll('.seat:not(.booked)');
+  let selectedSeat = null;
+
+  seats.forEach(seat => {
+    seat.addEventListener('click', () => {
+      if(selectedSeat) selectedSeat.classList.remove('selected');
+      seat.classList.add('selected');
+      selectedSeat = seat;
+    });
+  });
+
+  document.getElementById('bookBtn').addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if(!name || !phone || !selectedSeat){
+      alert('Заполните все поля и выберите место!');
+      return;
+    }
+    alert(`Билет забронирован на ${name}, место выбрано!`);
+    selectedSeat.classList.remove('selected');
+    selectedSeat.classList.add('booked');
+    selectedSeat = null;
+  });
+</script>
+
+</body>
+</html>
